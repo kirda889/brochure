@@ -1,0 +1,71 @@
+/* «شوف اسمك عليه» — نفس لغة الكتالوج: Alexandria، رمادي بارد، برتقالي واحد */
+.tryhead{padding-block:calc(68px + clamp(28px,5vw,56px)) clamp(28px,4vw,44px)}
+.tryhead h1{font-size:clamp(34px,5vw,60px)}
+.tryhead .idea{max-width:44ch}
+.trysec{padding-block:clamp(24px,4vw,56px) clamp(48px,7vw,96px)}
+.tgrid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.tlabel{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:12px;letter-spacing:0}
+.tlabel b{color:var(--accent-ink);font-weight:600}
+
+/* اختيار الستايل: شريط أفقي */
+.tpick-wrap{min-width:0;scroll-margin-top:84px}
+.tpick{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px 2px 12px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:thin}
+.tpick button{flex:none;display:grid;gap:6px;justify-items:center;width:76px;padding:0;border:0;background:none;color:inherit;font:600 12px/1 Alex,sans-serif;cursor:pointer;scroll-snap-align:center;min-height:44px}
+.tpick img{width:76px;height:135px;object-fit:cover;border-radius:4px;box-shadow:var(--shadow);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .25s var(--ease)}
+.tpick button span{direction:ltr;color:var(--muted)}
+.tpick button[aria-checked=true] img{outline-color:var(--accent)}
+.tpick button[aria-checked=true] span{color:var(--ink)}
+@media (hover:hover){.tpick button:hover img{transform:translateY(-3px)}}
+
+/* المعاينة: صفحتان بنسبة 135×240 */
+.tprev{min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-content:start;transition:opacity .25s}
+.tprev.busy{opacity:.55}
+.tpage{margin:0;min-width:0}
+.tcard{position:relative;overflow:hidden;border-radius:3px;background:var(--line);box-shadow:var(--shadow);aspect-ratio:135/240}
+.thost{position:absolute;top:0;right:0;width:135mm;height:240mm;transform-origin:top right}
+.tdemo{display:block;font-size:12px;color:var(--muted);margin-top:2px}.tdemo[hidden]{display:none}
+.tpage figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.tnow{grid-column:1/-1;font-size:15px;color:var(--muted);text-align:center}
+.tnow b{font-weight:600;color:var(--ink);margin-inline-end:6px}
+
+/* الحقول */
+.tform{display:grid;gap:18px;min-width:0}
+.tf{display:grid;gap:8px}
+.tf span,.tfile>span,.tseg legend{font-weight:600;font-size:15px}
+.tf small,.tfile small,.tseg small{font-weight:300;color:var(--muted);font-size:13px;margin-inline-start:6px}
+.tf input{font:300 17px/1.4 Alex,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-height:50px;padding:10px 14px;width:100%}
+.tf input::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+.tf input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;box-shadow:none;border-color:transparent}
+.tf input[aria-invalid=true]{border-color:#d33}
+.tfile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+.tfile>span:first-child{grid-column:1/-1}
+.tfile .btn{position:relative;min-height:44px;font-size:14px}
+.tfile .btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
+.tfn{font-size:13px;color:var(--muted);max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tclear{min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;color:var(--accent-ink);font:600 14px/1 Alex,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.tseg{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.tseg div{display:inline-flex;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.tseg label{position:relative;cursor:pointer}
+.tseg label span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;padding:0 16px;border-radius:999px;font-size:14px;transition:background .2s,color .2s}
+.tseg input:checked+span{background:var(--ink);color:var(--bg)}
+.tseg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.tsafe{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.tsafe svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent-ink)}
+
+/* الطلب */
+.tcta{display:grid;gap:10px;min-width:0}
+.tcta .btn{width:100%}
+.terr{color:#c62828;font-size:14px;min-height:0}
+.terr:empty{display:none}
+.tnote{font-size:13px;color:var(--muted)}
+
+@media (min-width:900px){
+  .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"pick prev" "form prev" "cta prev";column-gap:clamp(32px,5vw,72px);align-items:start}
+  .tpick-wrap{grid-area:pick}.tform{grid-area:form}.tcta{grid-area:cta}
+  .tprev{grid-area:prev;position:sticky;top:92px}
+  .tpick{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:2px}
+  .tpick button,.tpick img{width:62px}.tpick img{height:110px}
+  .tcta .btn{width:auto}.tcta{grid-template-columns:auto auto;justify-content:start}.tcta p{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.tpick img,.tprev{transition:none}}

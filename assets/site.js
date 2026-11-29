@@ -1,0 +1,103 @@
+// كتالوج البروشورات: الفلاتر، اختيار حتى 3 ستايلات للواتساب، ?all للداخلية، وعارض البروشور الكامل
+(() => {
+  const WA = '966557774992';
+  const all = new URLSearchParams(location.search).has('all');
+  // روابط تحافظ على ?all
+  if (all) document.querySelectorAll('a[data-keep]').forEach(a => { const u = new URL(a.href, location.href); u.searchParams.set('all', ''); a.href = u.href.replace('all=', 'all') });
+
+  // ---------- صفحة الكتالوج
+  const rows = [...document.querySelectorAll('.row')];
+  if (rows.length) {
+    rows.forEach(r => { if (r.dataset.pub === '0' && !all) r.remove() });
+    const live = [...document.querySelectorAll('.row')];
+    const count = document.querySelector('.count');
+    const setCount = () => { const n = live.filter(r => !r.hidden).length; if (count) count.textContent = n + ' ستايل' };
+    document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === ch));
+      const m = ch.dataset.m;
+      // إذا كان الزائر نازلاً في القائمة: نرجعه لبداية الستايلات قبل ما تقصر الصفحة، عشان ما تنط لأسفلها
+      const sec = document.getElementById('styles'), list = live[0] && live[0].parentElement;
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const top = list ? list.getBoundingClientRect().top + scrollY - pad - 12 : 0;
+      if (sec && scrollY > top) window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
+      live.forEach(r => { r.hidden = m !== '*' && !r.dataset.mood.split(' ').includes(m) });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) live.filter(r => !r.hidden).slice(0, 3).forEach((r, i) => r.animate([{opacity: 0, transform: 'translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 420, delay: i * 70, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}));
+      setCount();
+    }));
+    setCount();
+    const tray = document.querySelector('.tray'), picked = [];
+    const draw = () => {
+      tray.classList.toggle('on', picked.length > 0); document.body.style.paddingBottom = picked.length ? (tray.offsetHeight + 16) + 'px' : '';
+      tray.querySelector('p').innerHTML = picked.length ? 'اخترت: ' + picked.map(c => `<b>${c}</b>`).join('، ') + (picked.length === 3 ? ' (الحد 3)' : '') : '';
+      const msg = `السلام عليكم، أبغى بروشور بأحد هذه الستايلات: ${picked.join('، ')}`;
+      tray.querySelector('a').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+      document.querySelectorAll('a[data-wa]').forEach(l => { l.dataset.h0 ??= l.href; l.href = picked.length ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}` : l.dataset.h0 });
+      document.querySelectorAll('.pick').forEach(b => {
+        const on = picked.includes(b.dataset.code); b.setAttribute('aria-pressed', on);
+        b.textContent = on ? 'مختار' : 'اختر'; b.disabled = !on && picked.length >= 3;
+      });
+      if (!tray.classList.contains('on')) tray.setAttribute('inert', ''); else tray.removeAttribute('inert');
+    };
+    document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+      const c = b.dataset.code, i = picked.indexOf(c);
+      if (i >= 0) picked.splice(i, 1); else if (picked.length < 3) picked.push(c);
+      draw();
+    }));
+    draw();
+  }
+
+  // ---------- عارض البروشور
+  const stage = document.querySelector('.stage');
+  if (!stage) return;
+  const P = JSON.parse(document.getElementById('pages').textContent);
+  const base = stage.dataset.base;
+  const land = P[0].w > P[0].h;
+  const mq = matchMedia('(max-width: 820px)');
+  let spreads = [], cur = 0;
+  const build = () => {
+    spreads = [];
+    if (land || mq.matches) P.forEach((p, i) => spreads.push([i]));
+    else { spreads.push([0]); for (let i = 1; i < P.length; i += 2) spreads.push(i + 1 < P.length ? [i, i + 1] : [i]) }
+  };
+  const box = stage.querySelector('.spread'), count = document.querySelector('.vcount');
+  const prev = document.querySelector('[data-go=prev]'), next = document.querySelector('[data-go=next]');
+  const thumbs = [...document.querySelectorAll('.rail button')];
+  const src = i => `${base}/${String(i + 1).padStart(2, '0')}.jpg`;
+  const preload = k => { (spreads[k] || []).forEach(i => { const im = new Image(); im.src = src(i) }) };
+  const show = (k, dir) => {
+    cur = Math.max(0, Math.min(spreads.length - 1, k));
+    const s = spreads[cur];
+    box.className = 'spread' + (s.length === 2 ? ' two' : '') + (land ? ' land' : '');
+    // في العربي الصفحة الأولى من الزوج على اليمين: نضع الصور بترتيبها والاتجاه RTL يتكفل
+    box.innerHTML = s.map(i => `<img src="${src(i)}" width="${P[i].w}" height="${P[i].h}" alt="صفحة ${i + 1} من ${P.length}" decoding="async" draggable="false">`).join('');
+    if (dir) { void box.offsetWidth; box.classList.add(dir > 0 ? 'in-next' : 'in-prev') }
+    const a = s[0] + 1, b = s[s.length - 1] + 1;
+    count.textContent = (a === b ? `صفحة ${a}` : `الصفحتان ${a}–${b}`) + ` من ${P.length}`;
+    prev.disabled = cur === 0; next.disabled = cur === spreads.length - 1;
+    thumbs.forEach((t, i) => t.setAttribute('aria-current', s.includes(i)));
+    const t = thumbs[s[0]], rail = t && t.parentElement;
+    if (t && dir !== undefined && rail) { const rr = rail.getBoundingClientRect(), tr = t.getBoundingClientRect(); rail.scrollBy({left: (tr.left + tr.width / 2) - (rr.left + rr.width / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}) }
+    preload(cur + 1); preload(cur - 1);
+  };
+  const go = d => { if ((d > 0 && cur < spreads.length - 1) || (d < 0 && cur > 0)) show(cur + d, d) };
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  thumbs.forEach((t, i) => t.addEventListener('click', () => { const k = spreads.findIndex(s => s.includes(i)); show(k, k > cur ? 1 : -1) }));
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowLeft') { go(1); e.preventDefault() } else if (e.key === 'ArrowRight') { go(-1); e.preventDefault() }
+  });
+  // السحب باللمس: إلى اليمين = الصفحة التالية (مثل تقليب كتاب عربي)
+  let x0 = null, y0 = null;
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY });
+  stage.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx > 0 ? 1 : -1);
+  });
+  document.querySelectorAll('.allp a').forEach((a, i) => a.addEventListener('click', e => {
+    e.preventDefault(); const k = spreads.findIndex(s => s.includes(i)); show(k, 1);
+    document.getElementById('viewer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }));
+  mq.addEventListener('change', () => { const p = spreads[cur][0]; build(); show(spreads.findIndex(s => s.includes(p))) });
+  build(); show(0);
+})();

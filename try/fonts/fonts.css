@@ -1,0 +1,35 @@
+/* خطوط «شوف اسمك عليه»: نسخة النشر: خطوط مجانية فقط، والتجارية تُطلب من جهاز الزائر لأن الاسم يكتبه الزائر. لا تُستعمل خارج هذه الصفحة. */
+@font-face{font-family:twDB;src:local('DIN Next LT Arabic Heavy'),local('DIN Next LT Arabic Black'),url(Tajawal-ExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:twDL;src:local('DIN Next LT Arabic Light'),url(Tajawal-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twDU;src:local('DIN Next LT Arabic UltraLight'),url(Tajawal-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twTJB;src:url(Tajawal-ExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:twTJL;src:url(Tajawal-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twTajawal;src:url(Tajawal-ExtraBold.ttf) format('truetype');font-display:block;font-weight:800}
+@font-face{font-family:twTajawal;src:url(Tajawal-Light.ttf) format('truetype');font-display:block;font-weight:300}
+@font-face{font-family:twAXB;src:url(Alexandria-ExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:twAXL;src:url(Alexandria-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twAlexandria;src:url(Alexandria-ExtraBold.ttf) format('truetype');font-display:block;font-weight:800}
+@font-face{font-family:twAlexandria;src:url(Alexandria-Bold.ttf) format('truetype');font-display:block;font-weight:700}
+@font-face{font-family:twAlexandria;src:url(Alexandria-Medium.ttf) format('truetype');font-display:block;font-weight:500}
+@font-face{font-family:twAlexandria;src:url(Alexandria-Light.ttf) format('truetype');font-display:block;font-weight:300}
+@font-face{font-family:twHVB;src:local('Helvetica Neue LT Arabic Bold'),url(Tajawal-ExtraBold.ttf) format('truetype');font-display:block}
+@font-face{font-family:twHVL;src:local('Helvetica Neue LT Arabic Light'),url(Tajawal-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twHVA;src:local('Helvetica Neue LT Arabic Bold'),url(Tajawal-ExtraBold.ttf) format('truetype');font-display:block;font-weight:700}
+@font-face{font-family:twHVA;src:local('Helvetica Neue LT Arabic Light'),url(Tajawal-Light.ttf) format('truetype');font-display:block;font-weight:300}
+@font-face{font-family:twRakkas;src:url(Rakkas-Regular.ttf) format('truetype');font-display:block}
+@font-face{font-family:twNawar;src:local('Ara ES Nawar'),url(Rakkas-Regular.ttf) format('truetype');font-display:block}
+@font-face{font-family:twEXB;src:local('Expo Arabic Bold'),url(Alexandria-Bold.ttf) format('truetype');font-display:block}
+@font-face{font-family:twEXL;src:local('Expo Arabic Light'),url(Alexandria-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twExpo;src:local('Expo Arabic Bold'),url(Alexandria-Bold.ttf) format('truetype');font-display:block;font-weight:700}
+@font-face{font-family:twExpo;src:local('Expo Arabic Light'),url(Alexandria-Light.ttf) format('truetype');font-display:block;font-weight:300}
+@font-face{font-family:twBE;src:url(Beiruti-VariableFont_wght.ttf) format('truetype');font-display:block;font-weight:100 900}
+@font-face{font-family:twGDL;src:local('GE Dinar One Light'),url(Alexandria-Light.ttf) format('truetype');font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:twGDL;src:url(Barlow-Light.ttf) format('truetype');font-display:block;unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7}
+@font-face{font-family:twGDR;src:local('GE Dinar One'),url(Alexandria-Light.ttf) format('truetype');font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:twGDR;src:url(Barlow-Regular.ttf) format('truetype');font-display:block;unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7}
+@font-face{font-family:twGDM;src:local('GE Dinar One Medium'),url(Alexandria-Medium.ttf) format('truetype');font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:twGDM;src:url(Barlow-Medium.ttf) format('truetype');font-display:block;unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7}
+@font-face{font-family:twMuna;src:local('Muna Bold'),local('Muna'),url(Tajawal-ExtraBold.ttf) format('truetype');font-display:block;font-weight:700}
+@font-face{font-family:twTarikh;src:local('Al Tarikh'),url(Tajawal-Light.ttf) format('truetype');font-display:block}
+@font-face{font-family:twG6;src:local('GE SS Unique Light'),url(Tajawal-Light.ttf) format('truetype');font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0020-002F,U+003A-0040}
+@font-face{font-family:twHN;src:local('Helvetica Neue Light'),local('HelveticaNeue-Light'),url(Barlow-Light.ttf) format('truetype');font-display:block;font-weight:300}
