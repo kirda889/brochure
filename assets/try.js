@@ -284,7 +284,7 @@
   function link() {
     const s = picks.find(b => b.dataset.code === st.code);
     const nm = st.name.trim();
-    const msg = `السلام عليكم، شفت مشروعي ${nm} على ستايل ${st.code} (${s ? s.dataset.name : ''}) وأبغى بروشوري الكامل`;
+    const msg = `السلام عليكم، ${nm ? `شفت مشروعي «${nm}»` : 'شفت مشروعي'} على ستايل ${st.code}${s ? ` (${s.dataset.name})` : ''} وأبغى بروشوري الكامل\nنوع المشروع: \nعدد النماذج: \nالموعد المطلوب: `;
     wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     if (nm) { err.textContent = ''; nameIn.removeAttribute('aria-invalid') }
   }

@@ -25,11 +25,23 @@
       setCount();
     }));
     setCount();
+    // الجوال: أول 6 ستايلات، والباقي بزر (الرئيسية كانت 26 شاشة)
+    const sty = document.getElementById('styles'), more = document.querySelector('.more-rows');
+    const unclip = () => { if (sty) sty.classList.remove('clip'); if (more) more.hidden = true };
+    if (sty && more && matchMedia('(max-width: 820px)').matches && !location.hash.startsWith('#ST-')) { sty.classList.add('clip'); more.hidden = false; more.addEventListener('click', unclip) }
+    document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', unclip));
+    // «ساعدني أختار»: يعرض ستايلات المجموعة فقط، و«الكل» من الفلاتر يرجّع القائمة
+    document.querySelectorAll('.hp-go').forEach(bt => bt.addEventListener('click', () => {
+      const set = bt.dataset.codes.split(' '); unclip();
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      live.forEach(r => { r.hidden = !set.includes(r.id) });
+      setCount(); const f = live.find(r => !r.hidden); if (f) f.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    }));
     const tray = document.querySelector('.tray'), picked = [];
     const draw = () => {
       tray.classList.toggle('on', picked.length > 0); document.body.style.paddingBottom = picked.length ? (tray.offsetHeight + 16) + 'px' : '';
-      tray.querySelector('p').innerHTML = picked.length ? 'اخترت: ' + picked.map(c => `<b>${c}</b>`).join('، ') + (picked.length === 3 ? ' (الحد 3)' : '') : '';
-      const msg = `السلام عليكم، أبغى بروشور بأحد هذه الستايلات: ${picked.join('، ')}`;
+      tray.querySelector('p').innerHTML = picked.length ? `اخترت ${picked.length} من 3: ` + picked.map(c => `<b>${c}</b>`).join('، ') : '';
+      const msg = `السلام عليكم، أبغى بروشور بأحد هذه الستايلات: ${picked.join('، ')}\nنوع المشروع: \nعدد النماذج: \nالموعد المطلوب: `;
       tray.querySelector('a').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
       document.querySelectorAll('a[data-wa]').forEach(l => { l.dataset.h0 ??= l.href; l.href = picked.length ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}` : l.dataset.h0 });
       document.querySelectorAll('.pick').forEach(b => {
