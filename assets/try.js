@@ -354,3 +354,9 @@
   const want = new URLSearchParams(location.search).get('s');
   pick(picks.some(b => b.dataset.code === want) ? want : picks[0].dataset.code);
 })();
+
+// Clarity: «شوف مشروعك» (مرة وحدة لكل حدث)
+(() => { const once = {}; const ev = n => { if (once[n]) return; once[n] = 1; try { window.clarity && clarity('event', n) } catch (e) {} };
+  document.addEventListener('input', e => { if (e.target.id === 'f-name') ev('try_name') }, true);
+  document.addEventListener('change', e => { if (e.target.id === 'f-photo') ev('try_photo'); if (e.target.id === 'f-logo') ev('try_logo') }, true);
+  document.addEventListener('click', e => { if (e.target.closest('.tpick button')) ev('try_pick_style') }, true); })();

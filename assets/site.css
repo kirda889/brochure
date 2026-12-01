@@ -69,7 +69,7 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}h1,h2,h3{font-weigh
 .sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid #0002;display:block}
 .meta .sw{gap:5px}.meta .sw i{width:14px;height:14px}
 .meta .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
-.pick{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Alex;cursor:pointer;transition:all .2s}
+.pick{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Alex;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
 .pick:hover:not(:disabled){border-color:var(--ink)}.pick:disabled{opacity:.4;cursor:not-allowed}.pick[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#120800}
 .strip{display:grid;gap:clamp(8px,1vw,14px);align-items:end;text-decoration:none}
 .strip figure{margin:0;position:relative;border-radius:3px;overflow:hidden;box-shadow:var(--shadow);background:var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
@@ -278,3 +278,31 @@ body:has(.bbar){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hp-go{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:600 14px Alex;cursor:pointer}.hp-go:hover{border-color:var(--accent)}
 @media (max-width:900px){.hp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.hp-cards{grid-template-columns:1fr}.help-pick{padding:16px}}
+
+/* taste-skill (2026-12-02): سطر السعر على أول شاشة الداكنة، صور حقيقية في الباقات والخدمات */
+.hero .from{color:var(--on-dark-2)}.hero .from b{color:var(--on-dark)}.hero .from a{color:var(--accent)}
+.pr-th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+.pr-th img{width:100%;border-radius:2px;box-shadow:var(--shadow);transition:transform .35s var(--ease)}
+.pr-card:hover .pr-th img,.svc-card:hover .pr-th img{transform:translateY(-2px)}
+.svc-card .pr-th{margin-bottom:6px}
+.hp-go{width:100%}
+@media (prefers-reduced-motion:reduce){.pr-th img{transition:none}}
+
+/* taste-skill: القائمة ما تنكسر بين الجوال والكمبيوتر، والمؤشر ظاهر، وزر المجموعات ثانوي عادي */
+.nav ul a{white-space:nowrap}
+@media (max-width:1180px){.nav .li-order{display:none}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.how-vis:focus-visible,.tr-card:focus-visible,.svc-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hp-go{background:transparent;border-color:currentColor;color:var(--ink)}
+.faq-h{font-size:clamp(22px,2.4vw,30px)}
+@media (max-width:520px){.pr-price b{font-size:32px}}
+.faq-h{font-size:22px}
+@media (max-width:520px){.pr-price b{font-size:26px}}
+.skip:focus{transition:none}
+.how-vis:focus-visible{outline-offset:-3px}
+/* عناوين البطاقات (h3) بمقاس واحد */
+.how-list h3,.hp-card h3,.svc-card h3,.tr-meta h3,.pr-name,.faq-h,.pr-extra h3,.svc-steps h2{font-size:20px}
+.how-vis:focus-visible .peek-cap{box-shadow:0 0 0 2px var(--accent);border-radius:4px}
+/* الجوال: «ساعدني أختار» صف يتمرر بدل 4 بطاقات فوق بعض */
+@media (max-width:520px){.hp-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;overscroll-behavior-x:contain}.hp-card{scroll-snap-align:start}}
+@media (max-width:520px){.pr-card .pr-th{max-width:210px}.svc-card .pr-th{max-width:170px}}

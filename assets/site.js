@@ -1,5 +1,18 @@
 // كتالوج البروشورات: الفلاتر، اختيار حتى 3 ستايلات للواتساب، ?all للداخلية، وعارض البروشور الكامل
 (() => {
+  // Clarity (2026-12-02): أحداث مسار العميل. clarity() موجود في الرابط الحي فقط
+  const ev = (n, v) => { try { if (window.clarity) { clarity('event', n); if (v) clarity('set', n, v) } } catch (e) {} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a,button'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (h.includes('wa.me')) ev('click_wa', location.pathname);
+    else if (/(^|\/)b\/[A-Z]+-\d+\.html/.test(h)) ev('open_style', h.match(/[A-Z]+-\d+/)[0]);
+    else if (a.classList.contains('hp-go')) ev('help_pick');
+    else if (a.classList.contains('pick')) ev('pick_style', a.dataset.code);
+    else if (a.classList.contains('more-rows')) ev('show_all_styles');
+    else if (h.includes('try.html')) ev('go_try');
+    else if (h.includes('prices')) ev('go_prices');
+  }, {capture: true});
   const WA = '966557774992';
   const all = new URLSearchParams(location.search).has('all');
   // روابط تحافظ على ?all
