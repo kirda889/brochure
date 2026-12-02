@@ -1,4 +1,30 @@
 // كتالوج البروشورات: الفلاتر، اختيار حتى 3 ستايلات للواتساب، ?all للداخلية، وعارض البروشور الكامل
+// المرجع (2026-12-02): رمز الحملة من الرابط (utm_source + utm_content، أو ref) يُحفظ في الجهاز 60 يوماً،
+// ويُضاف سطر «المرجع: …» لأي رسالة واتساب، فنعرف كل طلب من أي إعلان جا. ويُرسل لـ Clarity كوسم ref.
+(() => {
+  const K = 'bro_ref', DAYS = 60;
+  let ref = '';
+  try {
+    const q = new URLSearchParams(location.search);
+    const src = q.get('utm_source') || '', raw = q.get('utm_content') || q.get('ref') || src;
+    let v = raw ? (src && raw !== src ? src + '-' + raw : raw) : '';
+    v = v.replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 40);
+    if (v) localStorage.setItem(K, JSON.stringify({v, t: Date.now()}));
+    const s = JSON.parse(localStorage.getItem(K) || 'null');
+    if (s && s.v && Date.now() - s.t < DAYS * 864e5) ref = s.v; else if (s) localStorage.removeItem(K);
+  } catch (e) {}
+  if (!ref) return;
+  const tag = () => { try { if (window.clarity) clarity('set', 'ref', ref) } catch (e) {} };
+  tag(); addEventListener('load', tag);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="wa.me"]'); if (!a) return;
+    try {
+      const u = new URL(a.href), t = u.searchParams.get('text') || '';
+      if (t.includes('المرجع:')) return;
+      a.href = u.origin + u.pathname + '?text=' + encodeURIComponent((t ? t.replace(/\s+$/, '') + '\n\n' : '') + 'المرجع: ' + ref);
+    } catch (err) {}
+  }, {capture: true});
+})();
 (() => {
   // Clarity (2026-12-02): أحداث مسار العميل. clarity() موجود في الرابط الحي فقط
   const ev = (n, v) => { try { if (window.clarity) { clarity('event', n); if (v) clarity('set', n, v) } } catch (e) {} };
