@@ -25,14 +25,21 @@
     const live = [...document.querySelectorAll('.row')];
     const count = document.querySelector('.count');
     const setCount = () => { const n = live.filter(r => !r.hidden).length; if (count) count.textContent = n + ' ستايل' };
+    // الفلترة تقصّر الصفحة: بدون حد أدنى للقائمة كان المتصفح ينزّل الزائر لآخر الصفحة (التذييل) مع كل اختيار.
+    // نثبّت الفلاتر مكانها، وإذا كان الزائر نازلاً تحتها نرجعه لها والنتائج تحتها مباشرة.
+    const flt = document.querySelector('.filters'), wrap = flt && flt.parentElement;
+    const gapAbove = flt ? flt.getBoundingClientRect().top - flt.previousElementSibling.getBoundingClientRect().bottom : 0; // تُقاس عند التحميل والفلاتر في مكانها
+    const fTop = () => flt.previousElementSibling.getBoundingClientRect().bottom + scrollY + gapAbove; // مكانها الطبيعي حتى لو كانت ملتصقة
+    const hold = () => { if (wrap) wrap.style.minHeight = Math.ceil(fTop() - (wrap.getBoundingClientRect().top + scrollY) + innerHeight - 76) + 'px' };
+    const keepPlace = () => {
+      if (!flt) return; hold();
+      const target = fTop() - 76;
+      if (scrollY > target) window.scrollTo({top: Math.max(0, target), behavior: 'instant'});
+    };
     document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
       document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === ch));
       const m = ch.dataset.m;
-      // إذا كان الزائر نازلاً في القائمة: نرجعه لبداية الستايلات قبل ما تقصر الصفحة، عشان ما تنط لأسفلها
-      const sec = document.getElementById('styles'), list = live[0] && live[0].parentElement;
-      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const top = list ? list.getBoundingClientRect().top + scrollY - pad - 12 : 0;
-      if (sec && scrollY > top) window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
+      keepPlace();
       live.forEach(r => { r.hidden = m !== '*' && !r.dataset.mood.split(' ').includes(m) });
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) live.filter(r => !r.hidden).slice(0, 3).forEach((r, i) => r.animate([{opacity: 0, transform: 'translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 420, delay: i * 70, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}));
       setCount();
@@ -45,7 +52,7 @@
     document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', unclip));
     // «ساعدني أختار»: يعرض ستايلات المجموعة فقط، و«الكل» من الفلاتر يرجّع القائمة
     document.querySelectorAll('.hp-go').forEach(bt => bt.addEventListener('click', () => {
-      const set = bt.dataset.codes.split(' '); unclip();
+      const set = bt.dataset.codes.split(' '); unclip(); if (flt) hold();
       document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
       live.forEach(r => { r.hidden = !set.includes(r.id) });
       setCount(); const f = live.find(r => !r.hidden); if (f) f.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});

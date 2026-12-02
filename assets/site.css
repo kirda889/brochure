@@ -54,7 +54,10 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}h1,h2,h3{font-weigh
 .chip:hover{border-color:var(--ink);transform:translateY(-1px)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{margin-inline-start:auto;align-self:center;font-size:14px;color:var(--muted)}
 @media (max-width:900px){.filters{position:static}}
-@media (min-width:901px){html:has(.filters){scroll-padding-top:150px}}
+@media (min-width:901px){.row{scroll-margin-top:66px}}
+/* القفز لقسم من القائمة: العنوان تحت الشريط مباشرة بدل فراغ الحشوة العلوية */
+.sec[id]{scroll-margin-top:calc(24px - clamp(72px,9vw,128px))}
+.sec h2{line-height:1.45}.sec-head p.thin{font-weight:300}
 /* صف الستايل */
 .row{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,3.5vw,56px);padding-block:clamp(36px,4vw,52px);border-bottom:1px solid var(--line)}
 .row[hidden]{display:none}
