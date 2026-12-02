@@ -6,7 +6,7 @@
   let ref = '';
   try {
     const q = new URLSearchParams(location.search);
-    const src = q.get('utm_source') || '', raw = q.get('utm_content') || q.get('ref') || src;
+    const src = q.get('utm_source') || '', raw = q.get('utm_content') || q.get('ref') || q.get('src') || src;
     let v = raw ? (src && raw !== src ? src + '-' + raw : raw) : '';
     v = v.replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 40);
     if (v) localStorage.setItem(K, JSON.stringify({v, t: Date.now()}));
