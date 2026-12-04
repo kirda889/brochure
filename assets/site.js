@@ -1,6 +1,21 @@
 // كتالوج البروشورات: الفلاتر، اختيار حتى 3 ستايلات للواتساب، ?all للداخلية، وعارض البروشور الكامل
 // المرجع (2026-12-02): رمز الحملة من الرابط (utm_source + utm_content، أو ref) يُحفظ في الجهاز 60 يوماً،
 // ويُضاف سطر «المرجع: …» لأي رسالة واتساب، فنعرف كل طلب من أي إعلان جا. ويُرسل لـ Clarity كوسم ref.
+// الرئيسية تبدأ من فوق دائماً (طلب يوسف 2026-12-04): التحديث ما يرجّع لآخر ستايل، والرابط في شريط العنوان يرجع نظيف
+// (/brochure/ بلا #ST-.. ولا index.html) عشان أي نسخ ومشاركة تفتح الرئيسية. الرجوع بزر الخلف من صفحة ستايل يبقى على مكانه.
+(() => {
+  if (!document.getElementById('styles')) return;
+  const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+  if (nav !== 'back_forward' && !location.hash && 'scrollRestoration' in history) {
+    const hadHash = !!location.hash;
+    history.scrollRestoration = 'manual';
+    if (!hadHash) scrollTo(0, 0);
+    addEventListener('load', () => setTimeout(() => { if (!hadHash && nav === 'reload') scrollTo({top: 0, behavior: 'instant'}); history.scrollRestoration = 'auto' }, 0));
+  }
+  const clean = () => { const p = location.pathname.replace(/index\.html$/, ''); if (location.hash || p !== location.pathname) history.replaceState(history.state, '', p + location.search) };
+  addEventListener('load', () => setTimeout(clean, 400));
+  addEventListener('hashchange', () => setTimeout(clean, 50));
+})();
 (() => {
   const K = 'bro_ref', DAYS = 60;
   let ref = '';
