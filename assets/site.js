@@ -10,7 +10,9 @@
     const hadHash = !!location.hash;
     history.scrollRestoration = 'manual';
     if (!hadHash) scrollTo(0, 0);
-    addEventListener('load', () => setTimeout(() => { if (!hadHash && nav === 'reload') scrollTo({top: 0, behavior: 'instant'}); history.scrollRestoration = 'auto' }, 0));
+    addEventListener('load', () => setTimeout(() => { if (!hadHash && nav === 'reload') scrollTo({top: 0, behavior: 'instant'}) }, 0));
+    // سفاري يرجّع مكان التمرير متأخراً بعد load، فيبقى manual طول عمر الصفحة ويرجع auto عند المغادرة (عشان زر الخلف يرجّع المكان)
+    addEventListener('pagehide', () => { history.scrollRestoration = 'auto' });
   }
   const clean = () => { const p = location.pathname.replace(/index\.html$/, ''); if (location.hash || p !== location.pathname) history.replaceState(history.state, '', p + location.search) };
   addEventListener('load', () => setTimeout(clean, 400));
