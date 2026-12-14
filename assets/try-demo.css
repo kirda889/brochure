@@ -7,12 +7,12 @@
 .tsteps li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid #ffffff14;background:#ffffff06;transition:border-color .45s var(--ease),background .45s var(--ease),transform .45s var(--ease)}
 .tsteps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px Alex;border:1px solid #ffffff33;color:var(--on-dark-2);transition:background-color .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease)}
 .tsteps span{display:grid;gap:3px;font-size:14px;color:var(--on-dark-2)}.tsteps strong{font-size:16px;color:var(--on-dark);font-weight:600}
-.tsteps li.on{border-color:#ff6a0066;background:#ff6a0010;transform:translateX(-4px)}
-.tsteps li.on b{background:var(--accent);border-color:var(--accent);color:#120800}
+.tsteps li.on{border-color:#d6a93f66;background:#d6a93f10;transform:translateX(-4px)}
+.tsteps li.on b{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* المسرح */
 .tstage{position:relative;aspect-ratio:1.18;max-height:560px;width:100%;border-radius:18px;background:radial-gradient(120% 90% at 30% 20%,#2a1a10 0,#141416 55%,#0b0b0d 100%);box-shadow:inset 0 0 0 1px #ffffff10;overflow:hidden}
-.tstage::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 38% 55%,#ff6a0016,transparent 70%);pointer-events:none}
+.tstage::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 38% 55%,#d6a93f16,transparent 70%);pointer-events:none}
 .tdesk{position:absolute;inset:0;--bw:34%}
 .tbook{position:absolute;width:var(--bw);aspect-ratio:558/990;inset-inline-start:16%;top:50%;transform:translateY(-50%);border-radius:4px;overflow:hidden;box-shadow:0 2px 4px #0008,0 30px 60px -18px #000;z-index:1}
 .tbook img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -23,8 +23,8 @@
 .thand{position:absolute;width:9.5%;aspect-ratio:1;inset-inline-end:-14%;top:58%;z-index:3;filter:drop-shadow(0 8px 14px #000a)}
 .thand svg{position:absolute;inset:0;width:100%;height:100%;fill:#f7f3ee;stroke:#1a1410;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .thand .h-grab{opacity:0}.thand.grab .h-open{opacity:0}.thand.grab .h-grab{opacity:1}
-.tbadge{position:absolute;inset-inline-start:16%;width:var(--bw);bottom:5%;margin:0;text-align:center;font:600 14px Alex;color:#120800;z-index:4;opacity:0;pointer-events:none}
-.tbadge::before{content:"";position:absolute;inset:-7px 18%;background:var(--accent);border-radius:999px;z-index:-1;box-shadow:0 10px 24px -8px #ff6a00aa}
+.tbadge{position:absolute;inset-inline-start:16%;width:var(--bw);bottom:5%;margin:0;text-align:center;font:600 14px Alex;color:#fff;z-index:4;opacity:0;pointer-events:none}
+.tbadge::before{content:"";position:absolute;inset:-7px 18%;background:var(--accent);border-radius:999px;z-index:-1;box-shadow:0 10px 24px -8px #d6a93faa}
 
 /* بلا حركة: الحالة النهائية ثابتة */
 .tstage.still .b1{clip-path:none}.tstage.still .tprint,.tstage.still .thand{display:none}.tstage.still .tbadge{opacity:1}
@@ -37,3 +37,4 @@
  .thand{width:13%}
  .tdemo-copy h2{margin-bottom:18px}.tsteps li{padding:12px 14px}
 }
+.tsteps li.on b,.tbadge{color:#0b0b0d}
